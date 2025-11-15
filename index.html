@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>End Call Button</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+
+    #endCallBtn {
+      padding: 20px 40px;
+      font-size: 20px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.3s ease;
+    }
+
+    /* Breaking animation */
+    @keyframes breakAnim {
+      0% { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+      25% { transform: translate(-52%, -48%) rotate(3deg); }
+      50% { transform: translate(-48%, -52%) rotate(-3deg); }
+      75% { transform: translate(-50%, -50%) rotate(2deg); }
+      100% { transform: translate(-50%, -50%) scale(0.1) rotate(10deg); opacity: 0; }
+    }
+
+    .breaking {
+      animation: breakAnim 0.7s forwards;
+    }
+  </style>
+</head>
+<body>
+
+<button id="endCallBtn">End Call</button>
+
+<script>
+  let clicks = 0;
+  const btn = document.getElementById("endCallBtn");
+
+  const colors = ["red", "blue", "green", "purple"]; 
+  // 5th click goes to transparent mode & animation
+
+  function moveShrinkColor() {
+    clicks++;
+
+    if (clicks < 5) {
+      // Change color each click (first 4)
+      btn.style.backgroundColor = colors[clicks - 1];
+      btn.style.color = "white";
+      btn.style.border = "none";
+
+      // Shrink
+      const newSize = 20 - clicks * 3;
+      btn.style.padding = `${newSize}px ${newSize * 2}px`;
+      btn.style.fontSize = `${20 - clicks * 2.5}px`;
+
+      // Random position
+      const maxX = window.innerWidth - btn.offsetWidth;
+      const maxY = window.innerHeight - btn.offsetHeight;
+      btn.style.left = Math.random() * maxX + "px";
+      btn.style.top = Math.random() * maxY + "px";
+
+      // 4th click = transparent button with border only
+      if (clicks === 4) {
+        btn.style.backgroundColor = "transparent";
+        btn.style.color = "black";
+        btn.style.border = "2px solid black";
+      }
+
+    } else {
+      // 5th click = breaking animation
+      btn.classList.add("breaking");
+
+      setTimeout(() => {
+        alert("You successfully ended the call!");
+
+        // Reset everything
+        btn.classList.remove("breaking");
+        btn.style.padding = "20px 40px";
+        btn.style.fontSize = "20px";
+        btn.style.backgroundColor = "red";
+        btn.style.color = "white";
+        btn.style.border = "none";
+
+        // Reset position to center
+        btn.style.left = "50%";
+        btn.style.top = "50%";
+        btn.style.transform = "translate(-50%, -50%)";
+
+        clicks = 0;
+      }, 700);
+    }
+  }
+
+  // Fix center transform initially
+  btn.style.left = "50%";
+  btn.style.top = "50%";
+  btn.style.transform = "translate(-50%, -50%)";
+
+  btn.addEventListener("click", moveShrinkColor);
+</script>
+
+</body>
+</html>
